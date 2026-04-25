@@ -1,0 +1,35 @@
+data_files=[
+    ('share/ament_index/resource_index/packages',
+        ['resource/amr_sensors']),
+    ('share/amr_sensors', ['package.xml']),
+    ('share/amr_sensors/launch', ['launch/camera.launch.py']),
+],
+from setuptools import find_packages, setup
+
+package_name = 'amr_sensors'
+
+setup(
+    name=package_name,
+    version='0.0.0',
+    packages=find_packages(exclude=['test']),
+   data_files=[
+        ('share/ament_index/resource_index/packages',
+            ['resource/' + package_name]),
+        ('share/' + package_name, ['package.xml']),
+    ],
+    install_requires=['setuptools'],
+    zip_safe=True,
+    maintainer='npd',
+    maintainer_email='sonamaha0517@gmail.com',
+    description='TODO: Package description',
+    license='TODO: License declaration',
+    tests_require=['pytest'],
+    entry_points={
+        'console_scripts': [
+            'front_lidar_reader = amr_sensors.front_lidar_reader:main',
+            'stereo_splitter = amr_sensors.stereo_splitter:main',
+            'lidar_modbus_controller = amr_sensors.lidar_modbus_controller:main',
+	    'usb_camera_test = amr_sensors.usb_camera_test:main',   # <-- add this
+        ],
+    },
+)
